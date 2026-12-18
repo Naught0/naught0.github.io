@@ -1,0 +1,8 @@
+{
+  "short_name": "Resumé",
+  "name": "James Euteneuer's Resumé",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#2f3150",
+  "background_color": "#ffffff"
+}

@@ -1,8 +1,17 @@
+const dev = process.env.NODE_ENV === "development";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "export",
-  basePath: process.env.NODE_ENV === "development" ? "" : "/naught0.github.io",
   images: { unoptimized: true },
+  // Dev server doesn't serve public/<dir>/index.html at /<dir>/; export does.
+  ...(dev && {
+    skipTrailingSlashRedirect: true,
+    rewrites: async () => [
+      { source: "/resume", destination: "/resume/index.html" },
+      { source: "/resume/", destination: "/resume/index.html" },
+    ],
+  }),
 };
 
 export default nextConfig;

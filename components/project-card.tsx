@@ -80,11 +80,13 @@ export const ProjectCard = async (props: Project) => {
 
 function CardImage({
   defer = true,
+  alt = "",
   ...props
 }: HTMLProps<HTMLImageElement> & { defer?: boolean }) {
   return (
     <img
       {...props}
+      alt={alt}
       className={cn(props.className)}
       loading={defer ? "lazy" : undefined}
     />
